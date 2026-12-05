@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Te quiero en estas versiones</title>
+    <!-- Fuentes elegantes y románticas de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Cormorant Garamond', serif;
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- PANTALLA DE INICIO --- */
+        #home-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.6s ease;
+        }
+
+        .main-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.4rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #cccccc;
+            margin-bottom: 35px;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .menu-btn {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 15px 25px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            letter-spacing: 1.5px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover, .menu-btn:active {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+        }
+
+        /* Botón carta inicial */
+        .intro-letter-btn {
+            margin-top: 40px;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.85;
+            transition: opacity 0.3s;
+        }
+
+        .intro-letter-btn:hover {
+            opacity: 1;
+        }
+
+        /* --- REPRODUCTOR DE ESCENAS --- */
+        #player-screen {
+            display: none;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Mantiene la proporción del video sin cortarlo */
+        }
+
+        /* Barra superior (Volver y contador) */
+        .top-bar {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+        }
+
+        .back-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .scene-counter {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Botón del sobre flotante */
+        .envelope-btn {
+            position: absolute;
+            bottom: 95px;
+            right: 25px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            animation: pulse 2.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        /* Controles inferiores (Anterior, Pausa/Play, Siguiente) */
+        .controls-bar {
+            position: absolute;
+            bottom: 25px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            z-index: 10;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding-top: 15px;
+        }
+
+        .ctrl-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            backdrop-filter: blur(4px);
+            transition: background 0.2s;
+        }
+
+        .ctrl-btn:active {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        /* --- MODAL DE LAS CARTAS --- */
+        .letter-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(6px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .letter-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .letter-paper {
+            background: #0a0a0a;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 35px 28px;
+            max-width: 420px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.08);
+        }
+
+        .letter-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.3rem;
+            margin-bottom: 18px;
+            font-weight: 400;
+        }
+
+        .letter-body {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: #f0f0f0;
+            white-space: pre-line;
+        }
+
+        .close-letter {
+            margin-top: 25px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            padding: 8px 24px;
+            border-radius: 25px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+
+        .swipe-hint {
+            position: absolute;
+            bottom: 82px;
+            left: 25px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.45);
+            font-style: italic;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE INICIO -->
+    <div id="home-screen">
+        <h1 class="main-title">Te quiero en estas versiones</h1>
+        <p class="subtitle">Elige una historia para empezar...</p>
+
+        <div class="btn-container">
+            <button class="menu-btn" onclick="startCategory('disney')">Versión Disney</button>
+            <button class="menu-btn" onclick="startCategory('amor')">Películas de Amor</button>
+        </div>
+
+        <!-- Carta inicial del motivo -->
+        <button class="intro-letter-btn" onclick="openIntroLetter()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M22 6L12 13L2 6"/>
+            </svg>
+            <span>¿Por qué hice esto?</span>
+        </button>
+    </div>
+
+    <!-- PANTALLA DE ESCENAS -->
+    <div id="player-screen">
+        <div class="top-bar">
+            <button class="back-btn" onclick="goHome()">← Inicio</button>
+            <span class="scene-counter" id="scene-counter">1 / 3</span>
+        </div>
+
+        <!-- Video con audio activado -->
+        <video id="scene-video" playsinline></video>
+
+        <span class="swipe-hint"></span>
+
+        <!-- Sobre de la escena -->
+        <button class="envelope-btn" onclick="openSceneLetter()" aria-label="Abrir carta">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M22 6L12 13L2 6"/>
+            </svg>
+        </button>
+
+        <!-- Controles: Anterior, Pausa, Siguiente -->
+        <div class="controls-bar">
+            <button class="ctrl-btn" onclick="prevScene()" aria-label="Anterior">⏮</button>
+            <button class="ctrl-btn" id="play-pause-btn" onclick="togglePlay()" aria-label="Pausar o Reproducir">⏸</button>
+            <button class="ctrl-btn" onclick="nextScene()" aria-label="Siguiente">⏭</button>
+        </div>
+    </div>
+
+    <!-- MODAL PARA LEER CARTAS -->
+    <div class="letter-modal" id="letter-modal" onclick="closeModalOnBg(event)">
+        <div class="letter-paper">
+            <h2 class="letter-title" id="modal-title">Para ti</h2>
+            <p class="letter-body" id="modal-text"></p>
+            <button class="close-letter" onclick="closeLetter()">Cerrar carta</button>
+        </div>
+    </div>
+
+    <script>
+       
+        // 1. EDITA AQUÍ LA CARTA DEL INICIO
+       
+        const cartaInicio = {
+            titulo: "El motivo de este detalle",
+            texto: "Hice esta página pensando en ti, porque hay cosas que a veces las palabras normales no alcanzan a explicar.Cada vez que veo estas escenas, inevitablemente me recuerdan a lo que siento cuando estoy contigo. Quería regalarte algo diferente, hecho por mí, para que sepas cuánto me gustas Hice esta página web porque a veces las palabras normales no me alcanzan para mostrar lo que siento y lo que significas para mí. Quería crear un espacio propio, hecho con calma y con intención, donde cada detalle tuviera un pedacito de lo que me inspiras."
+        };
+
+       
+        // 2. EDITA AQUÍ TUS VIDEOS Y SUS CARTAS
+       
+       
+        const escenas = {
+            disney: [
+                {
+                    video: "bonita.mp4",
+                    titulo: "",
+                    carta: "Me encanta esa forma tan natural de describir a alguien que te gusta por todo lo que es: su inteligencia, su sentido del humor, su sonrisa y esos detalles que hacen que no puedas apartar la mirada. A mí me pasa algo muy parecido contigo; hay algo en tu forma de ser que me llama muchísimo la atención y que hace que cada detalle tuyo me guste aún más"
+                },
+                {
+                    video: "poca.mp4",
+                    titulo : "Hay escenas que se quedan grabadas porque dicen exactamente lo que a veces cuesta poner en palabras. Cuando escucho esa idea de preferir vivir un instante con sentido antes que cien años sin haber conocido a alguien, pienso en lo especial que se ha vuelto coincidir contigo. No es solo el momento, es lo que provoca estar cerca de ti y lo mucho que me gustaría seguir conociéndote."
+                    },
+                {
+                    video: "como.mp4",
+                    titulo: "me encanta la idea de ENCANTADA donde lo magico de un cuento aparece en lo cotidiano y hace que todo se sienta distinto.Contigo me pasa algo parecido:hay algo en tu forma de ser que ilumina los momentos y hace que me guste muchisimo coincidir contigo"
+                },
+                {
+                    video: "tiana.mp4",
+                    titulo: "",
+                    carta: "Antes creía que mi sueño bastaba por sí solo, hasta que entendí que de nada sirve si tú no estás en él. Te quiero tal como eres, con todo y cada detalle. Gracias por ser mi mayor sueño cumplido."
+                },
+                {
+                    video: "enredados.mp4",
+                    titulo: "",
+                    carta: "Pasé mucho tiempo mirando a la distancia sin imaginar lo que me esperaba. Hoy, contigo, se aclaró toda la niebla y por fin entiendo dónde quiero estar: veo en ti la luz."
+                },
+            
+            ],
+            amor: [
+                {
+                    video: "metros.mp4",
+                    titulo: "",
+                    carta: "Hay momentos en los que, aunque haya distancia de por medio, las ganas de estar cerca se sienten clarísimas. Si tuviéramos que mantenernos a dos metros, créeme que buscaría la forma de acortar la distancia con una buena plática, una mirada o un detalle que te haga sentir cerquita.Porque cuando alguien te importa de verdad, no hay barrera que apague lo que se siente."
+                },
+                {
+                    video: "herencia.mp4",
+                    titulo: "",
+                    carta: "Promete no burlarte, pero me acordé de esos pequeños detalles que uno se queda grabados sin darse cuenta, como lo que te gusta pedir o cómo cambia el día cuando platicamos. Quizá no me salgan las rimas perfectas ni las palabras más épicas, pero sí te digo algo con toda honestidad: me gusta un buen cómo me haces sentir cuando hablamos.Cero pretensiones solo ganas de seguir conociéndote y de sacarte una sonrisa hoy"
+                },
+                {
+                    video: "primera.mp4",
+                    titulo: "",
+                    carta: "A veces pienso que conocerte todos los días sería un regalo, porque cada vez que me sonríes siento que es la primera vez que me flechas. No necesito hacer trucos ni ganar concursos de alitas para decirte que me encanta coincidir contigo; solo me basta con verte y pensar que contigo vale la pena empezar de cero las veces que haga falta.Ojalá hoy sea uno de esos días en los que te saque una sonrisa."
+                },
+                 {
+                    video: "365.mp4",
+                    titulo: "",
+                    carta: "Hay historias que no necesitan ser complicadas para quedarse grabadas, y a veces basta con un instante, una mirada o una tarde tranquila para que todo cambie. No sé qué nos depare el futuro ni qué escribamos más adelante, pero sí sé que me encantaría seguir sumando páginas contigo, día a día, sin prisas.Que hoy te pase algo bonito… y ojalá tenga un poquito que ver conmigo."
+                },
+                 {
+                    video: "esplandor.mp4",
+                    titulo: "",
+                    carta: "Incluso si el tiempo intentara borrarlo todo o si mi memoria fallara, sé que volvería a buscarte y a elegirte desde cero. No importa cuánto cambie o qué se pierda en el camino, hay algo en ti que siempre logra quedarse."
+                    },
+                    
+            ]
+        };
+
+        // ==========================================
+        // LÓGICA DEL REPRODUCTOR (No necesitas tocar esto)
+        // ==========================================
+        let currentCategory = '';
+        let currentIndex = 0;
+        let wasPlayingBeforeLetter = false;
+
+        const homeScreen = document.getElementById('home-screen');
+        const playerScreen = document.getElementById('player-screen');
+        const videoEl = document.getElementById('scene-video');
+        const playPauseBtn = document.getElementById('play-pause-btn');
+        const counterEl = document.getElementById('scene-counter');
+        const modalEl = document.getElementById('letter-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalText = document.getElementById('modal-text');
+
+        function startCategory(category) {
+            currentCategory = category;
+            currentIndex = 0;
+            homeScreen.style.display = 'none';
+            playerScreen.style.display = 'flex';
+            loadScene(currentIndex);
+        }
+
+        function goHome() {
+            videoEl.pause();
+            videoEl.src = "";
+            playerScreen.style.display = 'none';
+            homeScreen.style.display = 'flex';
+        }
+
+        function loadScene(index) {
+            const list = escenas[currentCategory];
+            const scene = list[index];
+
+            videoEl.src = scene.video;
+            videoEl.muted = false; // Asegura que tenga audio
+            videoEl.play().then(() => {
+                playPauseBtn.textContent = '⏸';
+            }).catch(() => {
+                playPauseBtn.textContent = '▶';
+            });
+
+            counterEl.textContent = `${index + 1} / ${list.length}`;
+        }
+
+        function togglePlay() {
+            if (videoEl.paused) {
+                videoEl.play();
+                playPauseBtn.textContent = '⏸';
+            } else {
+                videoEl.pause();
+                playPauseBtn.textContent = '▶';
+            }
+        }
+
+        function nextScene() {
+            const list = escenas[currentCategory];
+            currentIndex = (currentIndex + 1) % list.length;
+            loadScene(currentIndex);
+        }
+
+        function prevScene() {
+            const list = escenas[currentCategory];
+            currentIndex = (currentIndex - 1 + list.length) % list.length;
+            loadScene(currentIndex);
+        }
+
+        // --- FUNCIONES DE CARTAS ---
+        function openIntroLetter() {
+            modalTitle.textContent = cartaInicio.titulo;
+            modalText.textContent = cartaInicio.texto;
+            modalEl.classList.add('active');
+        }
+
+        function openSceneLetter() {
+            wasPlayingBeforeLetter = !videoEl.paused;
+            videoEl.pause();
+            playPauseBtn.textContent = '▶';
+
+            const scene = escenas[currentCategory][currentIndex];
+            modalTitle.textContent = scene.titulo;
+            modalText.textContent = scene.carta;
+            modalEl.classList.add('active');
+        }
+
+        function closeLetter() {
+            modalEl.classList.remove('active');
+            if (playerScreen.style.display === 'flex' && wasPlayingBeforeLetter) {
+                videoEl.play();
+                playPauseBtn.textContent = '⏸';
+            }
+        }
+
+        function closeModalOnBg(e) {
+            if (e.target === modalEl) {
+                closeLetter();
+            }
+        }
+
+        // --- GESTOS TÁCTILES (DESLIZAR DEDO) ---
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        playerScreen.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        playerScreen.addEventListener('touchend', (e) => {
+            if (modalEl.classList.contains('active')) return;
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const threshold = 50; // Distancia mínima de deslizamiento
+            const diff = touchStartX - touchEndX;
+
+            if (Math.abs(diff) > threshold) {
+                if (diff > 0) {
+                    // Dedo de derecha a izquierda -> Siguiente escena
+                    nextScene();
+                } else {
+                    // Dedo de izquierda a derecha -> Escena anterior
+                    prevScene();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
